@@ -1,0 +1,239 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Portfolio Alda Nida Ulhaq</title>
+
+<style>
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:'Poppins',sans-serif;
+}
+
+body{
+    background:linear-gradient(135deg,#ffd6e8,#f8bbd0,#e1bee7,#d1c4e9);
+    min-height:100vh;
+    overflow-x:hidden;
+}
+
+/* Bubble Background */
+.bubble{
+    position:fixed;
+    bottom:-100px;
+    width:25px;
+    height:25px;
+    border-radius:50%;
+    background:rgba(255,255,255,0.4);
+    animation:floatUp 10s linear infinite;
+}
+
+@keyframes floatUp{
+    from{
+        transform:translateY(0) scale(1);
+        opacity:1;
+    }
+    to{
+        transform:translateY(-120vh) scale(0.3);
+        opacity:0;
+    }
+}
+
+.container{
+    max-width:950px;
+    margin:40px auto;
+    padding:30px;
+    background:rgba(255,255,255,0.88);
+    border-radius:25px;
+    box-shadow:0 15px 35px rgba(0,0,0,0.15);
+    animation:fadeIn 1.5s ease;
+}
+
+header{
+    text-align:center;
+    margin-bottom:30px;
+}
+
+header h1{
+    font-size:42px;
+    color:#d81b60;
+    animation:slideDown 1s ease;
+}
+
+header p{
+    color:#666;
+    margin-top:10px;
+    font-size:18px;
+}
+
+.section{
+    background:#fff0f6;
+    padding:20px;
+    margin-bottom:20px;
+    border-left:6px solid #ec407a;
+    border-radius:15px;
+    transition:0.4s;
+}
+
+.section:hover{
+    transform:translateY(-5px) scale(1.02);
+    box-shadow:0 10px 20px rgba(236,64,122,0.2);
+}
+
+.section h2{
+    color:#c2185b;
+    margin-bottom:10px;
+}
+
+.section p, li{
+    line-height:1.8;
+    color:#444;
+}
+
+ul{
+    padding-left:20px;
+}
+
+button{
+    background:#ec407a;
+    color:white;
+    border:none;
+    padding:12px 22px;
+    border-radius:12px;
+    cursor:pointer;
+    font-size:16px;
+    margin-top:15px;
+}
+
+button:hover{
+    background:#d81b60;
+}
+
+footer{
+    text-align:center;
+    margin-top:20px;
+    color:#777;
+    font-size:14px;
+}
+
+/* Text Glow */
+.glow{
+    animation:glow 2s infinite alternate;
+}
+
+@keyframes glow{
+    from{ text-shadow:0 0 5px #fff; }
+    to{ text-shadow:0 0 20px #ec407a; }
+}
+
+@keyframes fadeIn{
+    from{opacity:0; transform:translateY(40px);}
+    to{opacity:1; transform:translateY(0);}
+}
+
+@keyframes slideDown{
+    from{opacity:0; transform:translateY(-50px);}
+    to{opacity:1; transform:translateY(0);}
+}
+</style>
+</head>
+
+<body>
+
+<div class="container">
+
+<header>
+    <h1 class="glow">Alda Nida Ulhaq</h1>
+    <p>Mahasiswi | Guru | Future Accountant ✨</p>
+</header>
+
+<div class="section">
+<h2>Tentang Saya</h2>
+<p>Halo, saya <b>Alda Nida Ulhaq</b>. Saya lahir pada <b>24 April 2006</b> dan saat ini berusia <b>20 tahun</b>. Saya tinggal di <b>Kp. Cibolang</b>.</p>
+</div>
+
+<div class="section">
+<h2>Pendidikan</h2>
+<ul>
+<li>SD : MI MWB</li>
+<li>SMP : SMP PUI Yatshi</li>
+<li>SMA : SMA I-Pro Daarussalaam (IPA)</li>
+<li>Kuliah : Institut Citra Buana Indonesia</li>
+<li>Jurusan : Komputerisasi Akuntansi</li>
+<li>Semester : 3</li>
+</ul>
+</div>
+
+<div class="section">
+<h2>Kesibukan</h2>
+<p>Saya merupakan mahasiswi kelas karyawan yang kuliah setiap hari <b>Minggu</b>. Di hari lainnya, saya bekerja sebagai seorang <b>guru</b>.</p>
+</div>
+
+<div class="section">
+<h2>Hobi</h2>
+<p>🎤 Bernyanyi <br> 🍳 Memasak</p>
+</div>
+
+<div class="section">
+<h2>Motivasi</h2>
+<p>"Kesuksesan datang dari usaha kecil yang dilakukan setiap hari."</p>
+<button onclick="semangat()">Klik Motivasi</button>
+</div>
+
+<footer>
+© 2026 Portfolio Alda Nida Ulhaq
+</footer>
+
+</div>
+
+<script>
+function semangat(){
+    alert("Semangat Alda ✨ Masa depan cerah menunggumu!");
+    confettiEffect();
+}
+
+function confettiEffect(){
+    for(let i=0;i<30;i++){
+        let love=document.createElement("div");
+        love.innerHTML="💖";
+        love.style.position="fixed";
+        love.style.left=Math.random()*window.innerWidth+"px";
+        love.style.top="-20px";
+        love.style.fontSize=(Math.random()*20+15)+"px";
+        love.style.animation="fall 4s linear forwards";
+        document.body.appendChild(love);
+
+        setTimeout(()=>{
+            love.remove();
+        },4000);
+    }
+}
+
+let style=document.createElement("style");
+style.innerHTML=`
+@keyframes fall{
+from{transform:translateY(0) rotate(0deg); opacity:1;}
+to{transform:translateY(100vh) rotate(360deg); opacity:0;}
+}`;
+document.head.appendChild(style);
+
+/* Bubble otomatis */
+setInterval(()=>{
+    let bubble=document.createElement("div");
+    bubble.classList.add("bubble");
+    bubble.style.left=Math.random()*window.innerWidth+"px";
+    bubble.style.width=Math.random()*30+15+"px";
+    bubble.style.height=bubble.style.width;
+    bubble.style.animationDuration=(Math.random()*5+5)+"s";
+    document.body.appendChild(bubble);
+
+    setTimeout(()=>{
+        bubble.remove();
+    },10000);
+},500);
+</script>
+
+</body>
+</html>
